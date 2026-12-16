@@ -1,0 +1,1 @@
+Lade deine Bilder und Videos in diesen Ordner hoch. Unterstützt: PNG, JPG, JPEG, GIF, WEBP, AVIF, SVG, MP4, WEBM, MOV, M4V, OGV. Die Galerie liest die Dateien automatisch aus.
