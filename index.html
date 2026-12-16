@@ -1,55 +1,39 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10151d">
-  <meta name="description" content="Gemeinde Eigeltingen – Einblicke, Bilder und Videos aus der Entwicklung.">
-  <title>Gemeinde Eigeltingen | Leak-Portal</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d11"><meta name="description" content="Das Informationsportal von Gemeinde Eigeltingen – entdecke das Roblox-Rollenspiel, unsere Bereiche, Regeln und Neuigkeiten.">
+<title>Gemeinde Eigeltingen – Informationsportal</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="Gemeinde Eigeltingen Startseite">
-      <span class="brand-mark">GE</span><span><b>GEMEINDE</b><small>EIGELTINGEN</small></span>
-    </a>
-    <nav><a class="active" href="#leaks">Leaks</a><a href="#info">Über das Projekt</a><a href="#upload-info">Mitmachen</a></nav>
-    <a class="roblox-link" href="https://www.roblox.com/de/games/121565279887842/Gemeinde-Eigeltingen" target="_blank" rel="noreferrer">Spiel besuchen <span>↗</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen">☰</button>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="live-dot"></span> OFFIZIELLES COMMUNITY-PORTAL</div>
-        <h1>Ein Blick hinter<br>die <em>Gemeinde.</em></h1>
-        <p class="hero-lead">Neuigkeiten, Einblicke und Vorschauen aus der Entwicklung von Gemeinde Eigeltingen auf Roblox.</p>
-        <div class="hero-actions"><a class="primary-btn" href="#leaks">Leaks entdecken <span>↓</span></a><a class="text-btn" href="https://www.roblox.com/de/games/121565279887842/Gemeinde-Eigeltingen" target="_blank" rel="noreferrer">Roblox-Spiel öffnen ↗</a></div>
-        <div class="hero-meta"><span><b id="leakCount">0</b> Einträge</span><i></i><span>Gemeinde Eigeltingen</span></div>
-      </div>
-      <div class="hero-art" aria-label="Gemeinde Eigeltingen">
-        <div class="art-grid"></div><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div>
-        <div class="art-building"><div class="roof"></div><div class="building-body"><div class="windows"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="door"></div></div></div>
-        <div class="art-caption"><span>01 / EIGELTINGEN</span><b>UNSERE GEMEINDE. UNSER PROJEKT.</b></div>
-        <div class="floating-tag">ROBLOX PROJECT <span>✦</span></div>
-      </div>
-    </section>
-
-    <section class="section" id="leaks">
-      <div class="section-heading"><div><div class="eyebrow">ENTWICKLUNG LIVE</div><h2>Die neuesten <em>Einblicke.</em></h2></div><span class="section-count" id="resultCount">0 EINTRÄGE</span></div>
-      <div class="toolbar"><div class="filters" role="group" aria-label="Leaks filtern"><button class="filter active" data-filter="all">Alle</button><button class="filter" data-filter="image">Bilder</button><button class="filter" data-filter="video">Videos</button><button class="filter" data-filter="news">Neuigkeiten</button></div><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Einträge durchsuchen …"></label></div>
-      <div class="leak-grid" id="leakGrid"><div class="empty-state"><span class="empty-icon">✦</span><h3>Noch keine Leaks veröffentlicht</h3><p>Sobald neue Einblicke hinzugefügt werden, erscheinen sie hier.</p></div></div>
-    </section>
-
-    <section class="info-band" id="info"><div class="info-icon">⌂</div><div><div class="eyebrow">DAS PROJEKT</div><h2>Eine Gemeinde. Viele Ideen.</h2><p>Hier sammeln wir Vorschauen, Baufortschritte und Neuigkeiten rund um Gemeinde Eigeltingen. Schau regelmäßig vorbei, damit du keine Einblicke verpasst.</p></div><div class="info-side"><span>MADE FOR</span><b>ROBLOX</b><span>GEMEINDE EIGELTINGEN</span></div></section>
-
-    <section class="upload-section" id="upload-info"><div><div class="eyebrow">DU HAST ETWAS ENTDECKT?</div><h2>Teile den nächsten <em>Einblick.</em></h2><p>Lade Bilder und Videos einfach in den Ordner <b>assets</b> im GitHub-Repository hoch. Sie erscheinen danach automatisch hier.</p></div><a class="primary-btn" href="https://github.com/buhntech-dev/Gemeind-Eigeltingen/tree/main/assets" target="_blank" rel="noreferrer">Dateien in assets hochladen ↗</a></section>
-  </main>
-
-  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">GE</span><span><b>GEMEINDE</b><small>EIGELTINGEN</small></span></a><span>© <span id="year"></span> Gemeinde Eigeltingen · Community-Projekt</span><a href="https://github.com/buhntech-dev/Gemeind-Eigeltingen" target="_blank" rel="noreferrer">GitHub ↗</a></footer>
-  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" aria-label="Schließen">×</button><div class="lightbox-content" id="lightboxContent"></div></div>
-  <script src="app.js"></script>
-</body>
-</html>
+<header class="topbar"><a class="brand" href="#start"><span class="brand-mark">GE</span><span><b>GEMEINDE</b><small>EIGELTINGEN · ROLEPLAY</small></span></a>
+<button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+<nav id="mainNav"><a href="#start">Start</a><a href="#gemeinde">Die Gemeinde</a><a href="#bereiche">Bereiche</a><a href="#regeln">Regeln</a><a href="#neuigkeiten">Neuigkeiten</a><a href="#faq">FAQ</a></nav>
+<a class="nav-cta" href="https://www.roblox.com/de/games/121565279887842/Gemeinde-Eigeltingen" target="_blank" rel="noopener">Spiel beitreten <span>↗</span></a></header>
+<main>
+<section class="hero" id="start"><div class="hero-content"><div class="eyebrow"><span class="pulse"></span> DAS INFORMATIONSPORTAL</div><p class="kicker">WILLKOMMEN IN</p><h1>Gemeinde<br><em>Eigeltingen.</em></h1><p class="hero-lead">Entdecke unsere virtuelle Gemeinde auf Roblox. Hier findest du Informationen zum Projekt, den verschiedenen Bereichen, Regeln und aktuellen Neuigkeiten.</p><div class="hero-actions"><a class="button button-light" href="https://www.roblox.com/de/games/121565279887842/Gemeinde-Eigeltingen" target="_blank" rel="noopener">Jetzt auf Roblox spielen <span>↗</span></a><a class="button button-ghost" href="#gemeinde">Portal entdecken <span>↓</span></a></div><div class="hero-foot"><span>01 — GEMEINSAM ERLEBEN</span><span>ROBLOX COMMUNITY-PROJEKT</span></div></div>
+<div class="hero-visual"><div class="visual-top"><span>GEMEINDE EIGELTINGEN</span><span>GE / 001</span></div><div class="visual-scene"><div class="scene-sun"></div><div class="scene-hill hill-back"></div><div class="scene-hill hill-front"></div><div class="scene-road"></div><div class="scene-house house-a"><i></i><b></b></div><div class="scene-house house-b"><i></i><b></b></div><div class="scene-tree tree-a"></div><div class="scene-tree tree-b"></div></div><div class="visual-bottom"><b>DEIN ORT. DEINE GESCHICHTE.</b><span>VIRTUELLE WELT · ROBLOX</span></div><div class="visual-index">EIGELTINGEN<br><strong>INFORMATION</strong></div></div></section>
+<div class="ticker"><span>GEMEINSCHAFT</span><i>✳</i><span>ROLLENSPIEL</span><i>✳</i><span>ENTDECKEN</span><i>✳</i><span>MITGESTALTEN</span><i>✳</i><span>GEMEINSCHAFT</span></div>
+<section class="section intro" id="gemeinde"><div class="section-label">01 / ÜBER DAS PROJEKT</div><div class="intro-grid"><div><p class="eyebrow">MEHR ALS NUR EIN SPIEL</p><h2>Eine Gemeinde.<br><em>Viele Möglichkeiten.</em></h2></div><div class="intro-copy"><p>Gemeinde Eigeltingen ist ein Roblox-Rollenspiel-Projekt. Auf dieser Website erhältst du einen Überblick über die virtuelle Gemeinde und findest die wichtigsten Informationen an einem Ort.</p><p>Schlüpfe in unterschiedliche Rollen, lerne die Spielwelt kennen und werde Teil der Community. Die Inhalte und Angebote können sich während der Entwicklung verändern.</p><a class="inline-link" href="https://www.roblox.com/de/games/121565279887842/Gemeinde-Eigeltingen" target="_blank" rel="noopener">Zur Spielseite auf Roblox <span>↗</span></a></div></div></section>
+<section class="section areas" id="bereiche"><div class="section-heading"><div><div class="section-label">02 / ORIENTIERUNG</div><h2>Was dich <em>erwartet.</em></h2></div><p>Ein Überblick über die Themen und Möglichkeiten im Projekt.</p></div><div class="area-grid">
+<article class="area-card area-feature"><span class="area-number">01</span><div class="area-symbol">⌂</div><h3>Die Spielwelt</h3><p>Erkunde die virtuelle Gemeinde und entdecke Orte, Gebäude und Plätze im Spiel.</p><span class="card-arrow">↗</span></article>
+<article class="area-card"><span class="area-number">02</span><div class="area-symbol">▤</div><h3>Berufe & Rollen</h3><p>Informiere dich über Rollen und Aufgaben, die im Rollenspiel vorkommen.</p><span class="card-arrow">↗</span></article>
+<article class="area-card"><span class="area-number">03</span><div class="area-symbol">◎</div><h3>Community</h3><p>Gemeinsam spielen, respektvoll miteinander umgehen und das Projekt erleben.</p><span class="card-arrow">↗</span></article>
+<article class="area-card"><span class="area-number">04</span><div class="area-symbol">▧</div><h3>Medien & Einblicke</h3><p>Bilder und Videos zeigen Eindrücke und den Fortschritt der virtuellen Welt.</p><span class="card-arrow">↗</span></article>
+</div></section>
+<section class="rules-section" id="regeln"><div class="rules-inner"><div><div class="section-label">03 / ZUSAMMEN SPIELEN</div><p class="eyebrow">RESPEKT IST DIE BASIS</p><h2>Gute Regeln.<br><em>Gutes Miteinander.</em></h2><p class="rules-lead">Damit alle Spaß am Rollenspiel haben, ist ein fairer und respektvoller Umgang wichtig.</p><a class="inline-link" href="#faq">Noch Fragen? Hier entlang <span>↓</span></a></div><div class="rule-list"><div><span>01</span><section><b>Respektvoll bleiben</b><p>Behandle andere Spieler freundlich. Beleidigungen und Mobbing haben keinen Platz.</p></section></div><div><span>02</span><section><b>Fair spielen</b><p>Nutze keine Exploits, Cheats oder andere unerlaubte Vorteile.</p></section></div><div><span>03</span><section><b>Rollenspiel beachten</b><p>Spiele deine Rolle fair und störe nicht absichtlich das Erlebnis anderer.</p></section></div><div><span>04</span><section><b>Anweisungen beachten</b><p>Beachte die Hinweise des Teams und die jeweils geltenden Roblox-Regeln.</p></section></div></div></div></section>
+<section class="section updates" id="neuigkeiten"><div class="section-heading"><div><div class="section-label">04 / AKTUELLES</div><h2>Neuigkeiten & <em>Einblicke.</em></h2></div><span class="subtle-count" id="newsCount">0 BEITRÄGE</span></div><div class="news-grid" id="newsGrid"><div class="empty-state">Neuigkeiten werden hier angezeigt.</div></div></section>
+<section class="section gallery-section" id="medien"><div class="section-heading"><div><div class="section-label">05 / IMPRESSIONEN</div><h2>Einblicke in <em>das Projekt.</em></h2></div><span class="subtle-count" id="mediaCount">0 MEDIEN</span></div><div class="media-grid" id="mediaGrid"><div class="empty-state">Noch keine Medien hochgeladen.</div></div><p class="media-note">Bilder und Videos aus dem Ordner <code>assets</code> werden automatisch angezeigt.</p></section>
+<section class="faq-section" id="faq"><div class="faq-heading"><div class="section-label">06 / HILFE & ANTWORTEN</div><h2>Häufige <em>Fragen.</em></h2><p>Du möchtest mehr über das Projekt wissen? Hier findest du erste Antworten.</p></div><div class="faq-list">
+<details><summary>Was ist Gemeinde Eigeltingen?<span>+</span></summary><p>Gemeinde Eigeltingen ist ein Rollenspiel-Projekt auf Roblox. Die Website bündelt Informationen rund um das Spiel und die Community.</p></details>
+<details><summary>Wie kann ich mitspielen?<span>+</span></summary><p>Öffne die Spielseite über den Button „Spiel beitreten“. Zum Spielen benötigst du ein Roblox-Konto.</p></details>
+<details><summary>Ist diese Website die offizielle Gemeindeverwaltung?<span>+</span></summary><p>Nein. Diese Website gehört zum Roblox-Community-Projekt Gemeinde Eigeltingen und ist keine Website der realen Gemeinde oder Gemeindeverwaltung.</p></details>
+<details><summary>Wie werden neue Bilder und Videos veröffentlicht?<span>+</span></summary><p>Neue Medien werden vom Projektteam in den Ordner assets dieses GitHub-Repositories hochgeladen. Sie erscheinen anschließend automatisch in der Galerie.</p></details>
+<details><summary>Wo finde ich aktuelle Informationen?<span>+</span></summary><p>Neuigkeiten, die vom Projektteam in der Datei data/leaks.json eingetragen werden, erscheinen im Bereich „Neuigkeiten & Einblicke“.</p></details>
+</div></section>
+<section class="join-banner"><div><div class="eyebrow">BEREIT LOSZULEGEN?</div><h2>Deine Gemeinde<br><em>wartet auf dich.</em></h2><p>Besuche Gemeinde Eigeltingen direkt auf Roblox.</p></div><a class="button button-light" href="https://www.roblox.com/de/games/121565279887842/Gemeinde-Eigeltingen" target="_blank" rel="noopener">Jetzt Spiel öffnen <span>↗</span></a></section>
+</main>
+<footer><a class="brand" href="#start"><span class="brand-mark">GE</span><span><b>GEMEINDE</b><small>EIGELTINGEN · ROLEPLAY</small></span></a><span>© <span id="year"></span> Gemeinde Eigeltingen · Roblox-Community-Projekt</span><a href="https://github.com/buhntech-dev/Gemeind-Eigeltingen" target="_blank" rel="noopener">Website auf GitHub ↗</a></footer>
+<div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" aria-label="Schließen">×</button><div class="lightbox-content" id="lightboxContent"></div></div>
+<script src="app.js"></script></body></html>
