@@ -1,9 +1,16 @@
 
 
 /* Großes Titelbild im Stil eines Feuerwehr-/Gemeindeportals */
-.hero{position:relative;isolation:isolate;width:100vw;max-width:none;margin-left:calc(50% - 50vw);padding:100px max(5vw,24px) 65px;min-height:min(780px,calc(100svh - 82px));grid-template-columns:minmax(0,760px);align-content:center;overflow:hidden;background:#101820 url('assets/eigeltingen-rtw-background.webp') center 54%/cover no-repeat;border-bottom:1px solid var(--line)}
+.hero{position:relative;isolation:isolate;width:100vw;max-width:none;margin-left:calc(50% - 50vw);padding:100px max(5vw,24px) 65px;min-height:min(780px,calc(100svh - 82px));grid-template-columns:minmax(0,760px);align-content:center;overflow:hidden;background:#101820 url('assets/Screenshot%202026-12-15%20175722.png') center 54%/cover no-repeat;border-bottom:1px solid var(--line)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,8,12,.94) 0%,rgba(5,8,12,.78) 42%,rgba(5,8,12,.26) 100%),linear-gradient(0deg,rgba(5,8,12,.72),transparent 52%,rgba(5,8,12,.22))}
 .hero-content{position:relative;z-index:1;max-width:760px}
 .hero-visual{display:none}
 .hero .eyebrow{color:#e0e5eb}.hero .kicker{color:#d0d6df}.hero h1{ text-shadow:0 3px 28px #0009}.hero h1 em{color:#d4dbe3}.hero-lead{color:#e0e4e9;text-shadow:0 2px 12px #000b}.hero-stats{border-color:#ffffff55}.hero-stats b{color:#fff}.hero-stats span,.hero-foot{color:#d0d6df}
 @media(max-width:650px){.hero{width:100vw;margin-left:calc(50% - 50vw);padding:75px 22px 45px;min-height:calc(100svh - 70px);background-position:58% center}.hero::before{background:linear-gradient(90deg,rgba(5,8,12,.88),rgba(5,8,12,.42)),linear-gradient(0deg,rgba(5,8,12,.76),transparent 65%)}.hero-content{max-width:100%}.hero h1{font-size:clamp(54px,15vw,78px)}}
+
+/* Hero-Korrektur: echtes vorhandenes Projektbild verwenden und Text sauber ausrichten */
+.hero{background-image:url('assets/Screenshot%202026-12-15%20175722.png');background-position:center 58%;background-size:cover}
+.hero-content{width:min(100%,720px);padding:34px 0}
+.hero-stats{backdrop-filter:blur(3px)}
+@media(min-width:1200px){.hero{min-height:760px;padding-left:max(7vw,calc((100vw - 1180px)/2));background-position:center 56%}.hero::before{background:linear-gradient(90deg,rgba(5,8,12,.91) 0%,rgba(5,8,12,.72) 38%,rgba(5,8,12,.12) 78%),linear-gradient(0deg,rgba(5,8,12,.65),transparent 58%,rgba(5,8,12,.15))}}
+@media(max-width:650px){.hero{background-position:61% center;background-size:cover;padding-top:55px}.hero-content{padding:18px 0}.hero-lead{max-width:390px}}
