@@ -11,7 +11,7 @@ function closeMedia(){const box=document.getElementById("lightbox");box.classLis
 async function loadUpdates(){const updates=[],media=[],seenMedia=new Set();
  try{const r=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/assets",{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});if(r.ok){const files=await r.json();files.filter(f=>f.type==="file"&&(IMAGE.test(f.name)||VIDEO.test(f.name))).forEach(f=>{const key=(f.download_url||f.name).toLowerCase();if(seenMedia.has(key))return;seenMedia.add(key);const item={title:titleFromName(f.name),description:"Ein neuer Einblick aus der Entwicklung von Gemeinde Eigeltingen.",date:"AUS DER ENTWICKLUNG",type:VIDEO.test(f.name)?"video":"image",media:f.download_url,name:f.name,download_url:f.download_url};media.push(item);});}}
  catch(e){console.warn("Assets konnten nicht geladen werden",e);}
- try{const r=await fetch("data/leaks.json",{cache:"no-store"});if(r.ok){const entries=await r.json();if(Array.isArray(entries))entries.forEach(item=>updates.push({...item,type:item.type||"news"}));}}
+ try{const r=await fetch("data/leaks.json",{cache:"no-store"});if(r.ok){const entries=await r.json();if(Array.isArray(entries))entries.forEach(item=>{if(!item||typeof item!=="object")return;const type=String(item.type||"news").toLowerCase();if(type==="news")updates.push({...item,type:"news"});});}}
  catch(e){console.info("Keine zusätzlichen News-Einträge gefunden.");}
  const dateValue=value=>{const s=String(value||"");if(/^\d{4}-\d{2}-\d{2}/.test(s))return Date.parse(s)||0;const m=s.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);return m?Date.UTC(Number(m[3]),Number(m[2])-1,Number(m[1])):0;};
  allUpdates=updates.sort((a,b)=>dateValue(b.date)-dateValue(a.date));
