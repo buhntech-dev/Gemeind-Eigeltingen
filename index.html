@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151d">
+  <meta name="description" content="Gemeinde Eigeltingen – Einblicke, Bilder und Videos aus der Entwicklung.">
+  <title>Gemeinde Eigeltingen | Leak-Portal</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Gemeinde Eigeltingen Startseite">
+      <span class="brand-mark">GE</span><span><b>GEMEINDE</b><small>EIGELTINGEN</small></span>
+    </a>
+    <nav><a class="active" href="#leaks">Leaks</a><a href="#info">Über das Projekt</a><a href="#upload-info">Mitmachen</a></nav>
+    <a class="roblox-link" href="https://www.roblox.com/" target="_blank" rel="noreferrer">Roblox öffnen <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> OFFIZIELLES COMMUNITY-PORTAL</div>
+        <h1>Ein Blick hinter<br>die <em>Gemeinde.</em></h1>
+        <p class="hero-lead">Neuigkeiten, Einblicke und Vorschauen aus der Entwicklung von Gemeinde Eigeltingen auf Roblox.</p>
+        <div class="hero-actions"><a class="primary-btn" href="#leaks">Leaks entdecken <span>↓</span></a><a class="text-btn" href="#info">Mehr erfahren</a></div>
+        <div class="hero-meta"><span><b id="leakCount">0</b> Einträge</span><i></i><span>Gemeinde Eigeltingen</span></div>
+      </div>
+      <div class="hero-art" aria-label="Gemeinde Eigeltingen">
+        <div class="art-grid"></div><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div>
+        <div class="art-building"><div class="roof"></div><div class="building-body"><div class="windows"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="door"></div></div></div>
+        <div class="art-caption"><span>01 / EIGELTINGEN</span><b>UNSERE GEMEINDE. UNSER PROJEKT.</b></div>
+        <div class="floating-tag">ROBLOX PROJECT <span>✦</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="leaks">
+      <div class="section-heading"><div><div class="eyebrow">ENTWICKLUNG LIVE</div><h2>Die neuesten <em>Einblicke.</em></h2></div><span class="section-count" id="resultCount">0 EINTRÄGE</span></div>
+      <div class="toolbar"><div class="filters" role="group" aria-label="Leaks filtern"><button class="filter active" data-filter="all">Alle</button><button class="filter" data-filter="image">Bilder</button><button class="filter" data-filter="video">Videos</button><button class="filter" data-filter="news">Neuigkeiten</button></div><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Einträge durchsuchen …"></label></div>
+      <div class="leak-grid" id="leakGrid"><div class="empty-state"><span class="empty-icon">✦</span><h3>Noch keine Leaks veröffentlicht</h3><p>Sobald neue Einblicke hinzugefügt werden, erscheinen sie hier.</p></div></div>
+    </section>
+
+    <section class="info-band" id="info"><div class="info-icon">⌂</div><div><div class="eyebrow">DAS PROJEKT</div><h2>Eine Gemeinde. Viele Ideen.</h2><p>Hier sammeln wir Vorschauen, Baufortschritte und Neuigkeiten rund um Gemeinde Eigeltingen. Schau regelmäßig vorbei, damit du keine Einblicke verpasst.</p></div><div class="info-side"><span>MADE FOR</span><b>ROBLOX</b><span>GEMEINDE EIGELTINGEN</span></div></section>
+
+    <section class="upload-section" id="upload-info"><div><div class="eyebrow">DU HAST ETWAS ENTDECKT?</div><h2>Teile den nächsten <em>Einblick.</em></h2><p>Neue Beiträge werden über das GitHub-Repository veröffentlicht. So bleibt die Seite vollständig auf GitHub Pages gehostet.</p></div><a class="primary-btn" href="https://github.com/buhntech-dev/Gemeind-Eigeltingen" target="_blank" rel="noreferrer">Zum GitHub-Repository ↗</a></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">GE</span><span><b>GEMEINDE</b><small>EIGELTINGEN</small></span></a><span>© <span id="year"></span> Gemeinde Eigeltingen · Community-Projekt</span><a href="https://github.com/buhntech-dev/Gemeind-Eigeltingen" target="_blank" rel="noreferrer">GitHub ↗</a></footer>
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" aria-label="Schließen">×</button><div class="lightbox-content" id="lightboxContent"></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
