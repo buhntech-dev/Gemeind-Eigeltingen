@@ -2,3 +2,32 @@
 @media(max-width:900px){.topbar nav{gap:13px}.topbar nav a{font-size:10px}.hero{min-height:560px}.area-grid{grid-template-columns:repeat(2,1fr)}.rules-inner{gap:6%}.area-card{min-height:230px}}
 @media(max-width:650px){.topbar{height:70px;padding:0 20px}.topbar nav{display:none;position:absolute;top:69px;left:0;right:0;background:#11161e;padding:15px 23px 20px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}.topbar nav.open{display:flex}.topbar nav a{padding:12px 0;font-size:12px}.menu-toggle{display:block;order:3}.nav-cta{margin-left:auto;margin-right:13px;padding:10px;font-size:9px}.brand-mark{width:35px;height:35px}.brand b{font-size:10px}.brand small{font-size:7px}.hero{grid-template-columns:1fr;padding:65px 0 50px;gap:35px}.hero h1{font-size:clamp(58px,16vw,82px)}.hero-visual{height:320px}.hero-foot{margin-top:42px;gap:15px;font-size:7px}.ticker{justify-content:flex-start;padding:0 20px;gap:24px}.ticker span{font-size:8px}.section{padding:75px 0}.intro-grid,.rules-inner,.faq-section{grid-template-columns:1fr;gap:30px}.intro h2,.section-heading h2,.rules-inner h2,.faq-heading h2{font-size:42px}.section-heading{align-items:flex-start;flex-direction:column;gap:12px}.section-heading>p{max-width:100%}.area-grid{grid-template-columns:1fr 1fr;gap:9px;margin-top:30px}.area-card{padding:17px;min-height:225px}.area-symbol{margin:25px 0 16px}.area-card h3{font-size:14px}.area-card p{font-size:10px}.rules-section{margin:0 -5.55vw;padding:70px 5.55vw}.news-grid,.media-grid{grid-template-columns:1fr}.news-card{min-height:0}.media-thumb{height:210px}.faq-section{padding:75px 0}.join-banner{margin:0 -5.55vw;padding:50px 5.55vw;align-items:flex-start;flex-direction:column}.join-banner h2{font-size:43px}footer{padding:25px 20px;flex-wrap:wrap}footer>span{order:3;width:100%}.lightbox{padding:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Leaks-Feed: kompakte Vorschau-Karten im Stil eines modernen Game-Portals */
+.section-intro{max-width:620px!important;margin-top:18px!important;line-height:1.8}
+.leak-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:34px 0 22px}
+.leak-filters{display:flex;gap:7px;flex-wrap:wrap}
+.leak-filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:10px 15px;border-radius:4px;font:600 10px 'DM Sans';cursor:pointer;transition:.2s}
+.leak-filter:hover,.leak-filter.active{background:#e2e6eb;color:#101319;border-color:#e2e6eb}
+#leakSearch{width:min(270px,100%);background:#121820;border:1px solid var(--line);border-radius:4px;color:#fff;padding:11px 13px;font:11px 'DM Sans';outline:none}
+#leakSearch:focus{border-color:#8793a1}
+.leak-feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.leak-entry{min-width:0;background:#12171e;border:1px solid var(--line);border-radius:5px;overflow:hidden;cursor:pointer;transition:transform .22s,border-color .22s}
+.leak-entry:hover{transform:translateY(-4px);border-color:#687482}
+.leak-preview{height:185px;position:relative;background:linear-gradient(140deg,#283340,#111820);overflow:hidden}
+.leak-preview img,.leak-preview video{width:100%;height:100%;object-fit:cover}
+.leak-type{position:absolute;top:12px;left:12px;background:#090d13e8;color:#e3e7ec;padding:7px 9px;font-size:8px;letter-spacing:1.5px}
+.leak-copy{padding:18px}
+.leak-date{font-size:8px;letter-spacing:1.4px;color:#aab4c0}
+.leak-copy h3{font:700 16px Manrope;margin:11px 0 8px}
+.leak-copy p{font-size:10px;line-height:1.8;color:var(--muted);min-height:36px;margin:0}
+.leak-open{display:inline-block;margin-top:15px;font-size:8px;letter-spacing:1.2px;font-weight:800;color:#dce1e8}
+.leak-text-preview{height:100%;display:flex;align-items:center;justify-content:center;gap:15px;color:#aeb8c5}
+.leak-text-preview span{width:48px;height:48px;border:1px solid #8793a1;display:grid;place-items:center;font:800 16px Manrope}
+.leak-text-preview b{font:700 11px Manrope;letter-spacing:2px;line-height:1.6}
+.news-detail{width:min(680px,85vw);padding:35px;background:#151b23;border:1px solid var(--line);border-radius:5px}
+.news-detail>span{font-size:9px;letter-spacing:2px;color:#aeb8c5}
+.news-detail h2{font:700 clamp(25px,5vw,42px) Manrope;letter-spacing:-1.5px;margin:18px 0}
+.news-detail p{font-size:13px;line-height:1.9;color:#b1bac5;white-space:pre-wrap}
+@media(max-width:900px){.leak-feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.leak-toolbar{align-items:stretch;flex-direction:column}.leak-filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px}.leak-filter{white-space:nowrap}#leakSearch{width:100%}.leak-feed{grid-template-columns:1fr}.leak-preview{height:210px}.leak-copy p{min-height:0}.news-detail{padding:23px}}
