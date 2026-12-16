@@ -31,3 +31,10 @@
 .news-detail p{font-size:13px;line-height:1.9;color:#b1bac5;white-space:pre-wrap}
 @media(max-width:900px){.leak-feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.leak-toolbar{align-items:stretch;flex-direction:column}.leak-filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px}.leak-filter{white-space:nowrap}#leakSearch{width:100%}.leak-feed{grid-template-columns:1fr}.leak-preview{height:210px}.leak-copy p{min-height:0}.news-detail{padding:23px}}
+
+.hero-stats{display:flex;gap:0;margin-top:38px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:470px}
+.hero-stats>div{flex:1;padding:14px 18px 14px 0;display:grid;gap:5px}
+.hero-stats>div+div{padding-left:18px;border-left:1px solid var(--line)}
+.hero-stats b{font:800 21px Manrope;letter-spacing:-.7px;color:#f0f2f5}
+.hero-stats span{font-size:7px;letter-spacing:1.4px;color:#929daa}
+@media(max-width:650px){.hero-stats{margin-top:30px}.hero-stats>div{padding-right:10px}.hero-stats>div+div{padding-left:12px}.hero-stats b{font-size:18px}.hero-stats span{font-size:6px;letter-spacing:1px}}
