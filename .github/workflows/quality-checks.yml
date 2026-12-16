@@ -1,0 +1,57 @@
+name: Website quality checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check app.js
+      - name: Check HTML structure and local references
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re, sys
+          html = Path("index.html").read_text(encoding="utf-8")
+          class Checker(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.ids, self.refs = set(), []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if "id" in a:
+                      if a["id"] in self.ids:
+                          raise ValueError("Duplicate id: " + a["id"])
+                      self.ids.add(a["id"])
+                  for key in ("href", "src"):
+                      value = a.get(key, "")
+                      if value.startswith("#") and len(value) > 1:
+                          self.refs.append(value[1:])
+          c = Checker()
+          c.feed(html)
+          missing = [ref for ref in c.refs if ref not in c.ids]
+          if missing:
+              print("Broken in-page links:", ", ".join(missing))
+              sys.exit(1)
+          for asset in re.findall(r'(?:src|href)="([^"]+)"', html):
+              if asset.startswith(("http://", "https://", "#", "mailto:", "tel:")):
+                  continue
+              path = asset.split("?")[0]
+              if path and not Path(path).exists():
+                  print("Missing local asset:", path)
+                  sys.exit(1)
+          print("HTML parsed; IDs and local assets look good.")
+          PY
