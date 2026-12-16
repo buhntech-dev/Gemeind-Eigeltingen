@@ -1,50 +1,12 @@
-/* Bilder und Videos im Ordner /assets werden automatisch gefunden. */
-const OWNER="buhntech-dev", REPO="Gemeind-Eigeltingen";
-let leaks=[], activeFilter="all";
-const grid=document.getElementById("leakGrid"), search=document.getElementById("searchInput");
-const IMAGE=/\.(png|jpe?g|gif|webp|avif|svg)$/i, VIDEO=/\.(mp4|webm|mov|m4v|ogv)$/i;
+const OWNER="buhntech-dev",REPO="Gemeind-Eigeltingen";
+const IMAGE=/\.(png|jpe?g|gif|webp|avif|svg)$/i,VIDEO=/\.(mp4|webm|mov|m4v|ogv)$/i;
+const mediaGrid=document.getElementById("mediaGrid"),newsGrid=document.getElementById("newsGrid");
+const safe=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const titleFromName=name=>decodeURIComponent(name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase()));
-async function loadLeaks(){
-  const collected=[];
-  try{
-    const response=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/assets",{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});
-    if(response.ok){
-      const files=await response.json();
-      files.filter(f=>f.type==="file"&&(IMAGE.test(f.name)||VIDEO.test(f.name))).forEach(f=>collected.push({title:titleFromName(f.name),description:"Datei aus dem Assets-Ordner",date:"GITHUB ASSETS",type:VIDEO.test(f.name)?"video":"image",media:f.download_url,name:f.name}));
-    }
-  }catch(e){console.warn("Assets konnten nicht geladen werden",e);}
-  try{
-    const response=await fetch("data/leaks.json",{cache:"no-store"});
-    if(response.ok){const entries=await response.json();if(Array.isArray(entries))collected.push(...entries);}
-  }catch(e){console.info("Keine zusätzlichen News-Einträge gefunden.");}
-  leaks=collected.sort((a,b)=>(b.date||"").localeCompare(a.date||""));
-  renderLeaks();
-}
-function safeText(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function renderLeaks(){
-  const term=search.value.trim().toLowerCase();
-  const shown=leaks.filter(item=>(activeFilter==="all"||item.type===activeFilter)&&[item.title,item.description,item.date].join(" ").toLowerCase().includes(term));
-  document.getElementById("leakCount").textContent=leaks.length;
-  document.getElementById("resultCount").textContent=shown.length+" EINTRÄGE";
-  if(!shown.length){grid.innerHTML='<div class="empty-state"><span class="empty-icon">✦</span><h3>'+(leaks.length?"Keine passenden Einträge":"Noch keine Dateien hochgeladen")+'</h3><p>'+(leaks.length?"Versuche einen anderen Suchbegriff oder Filter.":"Lade Bilder oder Videos in den Ordner assets im GitHub-Repository hoch. Sie erscheinen hier automatisch.")+'</p></div>';return;}
-  grid.innerHTML=shown.map((item,index)=>{
-    const label=item.type==="video"?"VIDEO":item.type==="news"?"NEWS":"BILD";
-    const media=item.media?(item.type==="video"?'<video src="'+safeText(item.media)+'" muted playsinline preload="metadata"></video>':'<img src="'+safeText(item.media)+'" alt="'+safeText(item.title)+'" loading="lazy">'):'<span class="media-placeholder">EIGELTINGEN</span>';
-    return '<article class="leak-card" data-index="'+index+'" tabindex="0" role="button"><div class="card-media">'+media+'<span class="type-tag">'+label+'</span></div><div class="card-body"><div class="card-date">'+safeText(item.date||"NEUIGKEIT")+'</div><h3>'+safeText(item.title)+'</h3><p>'+safeText(item.description||"")+'</p><span class="card-open">ANSEHEN ↗</span></div></article>';
-  }).join("");
-  grid.querySelectorAll(".leak-card").forEach((card,index)=>{const open=()=>openLeak(shown[index]);card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});
-}
-function openLeak(item){
- const target=document.getElementById("lightboxContent");
- target.innerHTML=item.media?(item.type==="video"?'<video src="'+safeText(item.media)+'" controls autoplay playsinline></video>':'<img src="'+safeText(item.media)+'" alt="'+safeText(item.title)+'">'):'<div class="empty-state"><h3>'+safeText(item.title)+'</h3><p>'+safeText(item.description||"")+'</p></div>';
- const box=document.getElementById("lightbox");box.classList.add("open");box.setAttribute("aria-hidden","false");
-}
-function closeLightbox(){const box=document.getElementById("lightbox");box.classList.remove("open");box.setAttribute("aria-hidden","true");document.getElementById("lightboxContent").innerHTML="";}
-document.querySelectorAll(".filter").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));button.classList.add("active");activeFilter=button.dataset.filter;renderLeaks();}));
-search.addEventListener("input",renderLeaks);
-document.getElementById("lightboxClose").addEventListener("click",closeLightbox);
-document.getElementById("lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")closeLightbox();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLightbox();});
-document.getElementById("year").textContent=new Date().getFullYear();
-document.getElementById("menuToggle").addEventListener("click",()=>document.querySelector(".topbar nav").classList.toggle("open"));
-loadLeaks();
+async function loadMedia(){try{const r=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/assets",{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});if(!r.ok)throw Error("GitHub API "+r.status);const files=await r.json();const items=files.filter(f=>f.type==="file"&&(IMAGE.test(f.name)||VIDEO.test(f.name)));document.getElementById("mediaCount").textContent=items.length+" MEDIEN";if(!items.length){mediaGrid.innerHTML='<div class="empty-state">Noch keine Bilder oder Videos vorhanden. Lade Medien in den Ordner assets hoch.</div>';return;}mediaGrid.innerHTML=items.map((f,i)=>{const video=VIDEO.test(f.name),url=safe(f.download_url),title=safe(titleFromName(f.name));return '<article class="media-card" data-index="'+i+'" tabindex="0" role="button"><div class="media-thumb">'+(video?'<video src="'+url+'" muted playsinline preload="metadata"></video>':'<img src="'+url+'" alt="'+title+'" loading="lazy">')+'</div><div class="media-caption">'+title+'</div></article>';}).join("");mediaGrid.querySelectorAll(".media-card").forEach((card,i)=>{const open=()=>showMedia(items[i]);card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});}catch(e){console.warn("Medien konnten nicht geladen werden",e);mediaGrid.innerHTML='<div class="empty-state">Die Medien konnten gerade nicht geladen werden. Bitte später erneut versuchen.</div>';document.getElementById("mediaCount").textContent="—";}}
+function showMedia(file){const video=VIDEO.test(file.name),url=safe(file.download_url);document.getElementById("lightboxContent").innerHTML=video?'<video src="'+url+'" controls autoplay playsinline></video>':'<img src="'+url+'" alt="'+safe(titleFromName(file.name))+'">';const box=document.getElementById("lightbox");box.classList.add("open");box.setAttribute("aria-hidden","false");}
+function closeMedia(){const box=document.getElementById("lightbox");box.classList.remove("open");box.setAttribute("aria-hidden","true");document.getElementById("lightboxContent").innerHTML="";}
+async function loadNews(){try{const r=await fetch("data/leaks.json",{cache:"no-store"});if(!r.ok)throw Error("No news file");const data=await r.json();if(!Array.isArray(data)||!data.length)throw Error("No news");document.getElementById("newsCount").textContent=data.length+" BEITRÄGE";newsGrid.innerHTML=data.map(item=>'<article class="news-card"><div class="date">'+safe(item.date||"NEUIGKEIT")+'</div><h3>'+safe(item.title||"Neuigkeit")+'</h3><p>'+safe(item.description||"Weitere Informationen folgen.")+'</p></article>').join("");}catch(e){document.getElementById("newsCount").textContent="0 BEITRÄGE";newsGrid.innerHTML='<div class="empty-state">Aktuell gibt es keine veröffentlichten Neuigkeiten.</div>';}}
+const menu=document.getElementById("mainNav"),toggle=document.getElementById("menuToggle");toggle.addEventListener("click",()=>{const open=menu.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Menü schließen":"Menü öffnen");});menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{menu.classList.remove("open");toggle.setAttribute("aria-expanded","false");}));
+document.getElementById("lightboxClose").addEventListener("click",closeMedia);document.getElementById("lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")closeMedia();});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMedia();});document.getElementById("year").textContent=new Date().getFullYear();
+loadMedia();loadNews();
