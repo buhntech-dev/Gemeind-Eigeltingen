@@ -14,6 +14,10 @@ https://buhntech-dev.github.io/Gemeind-Eigeltingen/
 
 ## Inhalte pflegen
 
+### Leaks, Neuigkeiten und Medien
+
+Der Bereich **Leaks & Neuigkeiten** sammelt automatisch alle Medien aus `assets` und Textmeldungen aus `data/leaks.json`. Besucher können nach Bildern, Videos und Neuigkeiten filtern und die Einträge durchsuchen. Die Kennzahlen auf der Startseite werden aus den tatsächlich geladenen Einträgen berechnet.
+
 ### Bilder und Videos
 1. Öffne den Ordner [assets](https://github.com/buhntech-dev/Gemeind-Eigeltingen/tree/main/assets).
 2. Klicke **Add file → Upload files**.
