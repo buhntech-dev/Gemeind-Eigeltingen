@@ -1,34 +1,39 @@
-# Gemeinde Eigeltingen – Leak-Portal
+# Gemeinde Eigeltingen – Informationsportal
 
-Statische Website für GitHub Pages – kein weiterer Hoster und kein Backend.
+Eine responsive, deutschsprachige Informationswebsite für das Roblox-Community-Projekt **Gemeinde Eigeltingen**. Die Seite läuft statisch über GitHub Pages – ohne Railway, eigenen Server oder Backend.
+
+## Website
+Nach Aktivierung von GitHub Pages ist die Seite unter folgender Adresse erreichbar:
+https://buhntech-dev.github.io/Gemeind-Eigeltingen/
 
 ## GitHub Pages aktivieren
 1. Im Repository **Settings → Pages** öffnen.
-2. Bei **Build and deployment** die Quelle **Deploy from a branch** auswählen.
+2. Unter **Build and deployment** die Quelle **Deploy from a branch** auswählen.
 3. Branch **main** und Ordner **/(root)** wählen und speichern.
-4. Danach ist die Seite normalerweise unter https://buhntech-dev.github.io/Gemeind-Eigeltingen/ erreichbar.
+4. Auf den abgeschlossenen Pages-Deployment warten.
 
-## Bilder und Videos hochladen
-1. Öffne den Ordner **assets**: https://github.com/buhntech-dev/Gemeind-Eigeltingen/tree/main/assets
+## Inhalte pflegen
+
+### Bilder und Videos
+1. Öffne den Ordner [assets](https://github.com/buhntech-dev/Gemeind-Eigeltingen/tree/main/assets).
 2. Klicke **Add file → Upload files**.
-3. Ziehe deine Bilder/Videos hinein und klicke **Commit changes**.
-4. Die Dateien werden automatisch in der Galerie angezeigt. Ein eigener Eintrag in einer JSON-Datei ist für Medien nicht nötig.
+3. Lade Bilder oder Videos hoch und bestätige mit **Commit changes**.
+4. Die Medien erscheinen automatisch im Bereich „Einblicke in das Projekt“.
 
-Erkannte Formate:
+Unterstützte Formate:
 - Bilder: PNG, JPG/JPEG, GIF, WEBP, AVIF, SVG
 - Videos: MP4, WEBM, MOV, M4V, OGV
 
-Der Titel wird automatisch aus dem Dateinamen gebildet. Benenne Dateien am besten zum Beispiel `Neues-Rathaus.jpg` oder `Fahrzeug-Test.mp4`.
+Der Galerie-Titel wird aus dem Dateinamen gebildet. Beispiel: `Neues-Rathaus.jpg`.
 
-## Neuigkeiten mit Text
-Für reine Text-News kannst du `data/leaks.json` bearbeiten und Einträge hinzufügen:
+### Neuigkeiten
+Bearbeite `data/leaks.json`. Beispiel:
 ```json
 [
   {
     "title": "Neue Bauphase",
     "description": "Die nächste Bauphase startet.",
-    "date": "16.12.2026",
-    "type": "news"
+    "date": "16.12.2026"
   }
 ]
 ```
@@ -36,7 +41,7 @@ Für reine Text-News kannst du `data/leaks.json` bearbeiten und Einträge hinzuf
 ## Roblox-Spiel
 https://www.roblox.com/de/games/121565279887842/Gemeinde-Eigeltingen
 
-## Hinweise
-- Die Website und alle Inhalte in diesem öffentlichen Repository sind öffentlich sichtbar.
-- Es gibt keinen Roblox-Login und keine privaten Zugriffsrechte. GitHub Pages ist eine statische Hosting-Plattform.
-- GitHub-API-Limits können beeinflussen, wie schnell die Dateiliste geladen wird.
+## Wichtige Hinweise
+- Dies ist eine Website zum Roblox-Community-Projekt und keine Website der realen Gemeinde Eigeltingen oder ihrer Verwaltung.
+- Die Website ist öffentlich. GitHub Pages bietet kein Backend, keinen echten Roblox-Login und keine privaten Rollen oder Uploadrechte.
+- Medien werden über die öffentliche GitHub-API aus dem Assets-Ordner geladen. GitHub-API-Limits können die Aktualisierung beeinflussen.
