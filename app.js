@@ -12,7 +12,8 @@ async function loadUpdates(){const updates=[],media=[];
  catch(e){console.warn("Assets konnten nicht geladen werden",e);}
  try{const r=await fetch("data/leaks.json",{cache:"no-store"});if(r.ok){const entries=await r.json();if(Array.isArray(entries))entries.forEach(item=>updates.push({...item,type:item.type||"news"}));}}
  catch(e){console.info("Keine zusätzlichen News-Einträge gefunden.");}
- allUpdates=updates.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+ const dateValue=value=>{const s=String(value||"");if(/^\\d{4}-\\d{2}-\\d{2}/.test(s))return Date.parse(s)||0;const m=s.match(/^(\\d{2})\\.(\\d{2})\\.(\\d{4})$/);return m?Date.UTC(Number(m[3]),Number(m[2])-1,Number(m[1])):0;};
+ allUpdates=updates.sort((a,b)=>dateValue(b.date)-dateValue(a.date));
  document.getElementById("newsCount").textContent=allUpdates.length+" EINTRÄGE";document.getElementById("heroLeakCount").textContent=allUpdates.length;document.getElementById("heroMediaCount").textContent=media.length;
  renderFeed();
  if(mediaGrid){if(!media.length){mediaGrid.innerHTML='<div class="empty-state">Noch keine Bilder oder Videos vorhanden. Lade Medien in den Ordner assets hoch.</div>';document.getElementById("mediaCount").textContent="0 MEDIEN";}else{document.getElementById("mediaCount").textContent=media.length+" MEDIEN";mediaGrid.innerHTML=media.slice(0,6).map((f,i)=>'<article class="media-card" data-media="'+i+'" tabindex="0" role="button"><div class="media-thumb">'+(f.type==="video"?'<video src="'+safe(f.media)+'" muted playsinline preload="metadata"></video>':'<img src="'+safe(f.media)+'" alt="'+safe(f.title)+'" loading="lazy">')+'</div><div class="media-caption">'+safe(f.title)+'</div></article>').join("");mediaGrid.querySelectorAll(".media-card").forEach((card,i)=>{const open=()=>showMedia(media[i]);card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});}}
